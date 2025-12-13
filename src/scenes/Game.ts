@@ -28,7 +28,8 @@ export class Game extends Scene
         this.camera = this.cameras.main;
         this.camera.setBackgroundColor(0x00ff00);
 
-        const { width, height } = this.scale; 
+        const { width, height } = this.scale;
+
         this.shapes = this.cache.json.get('female_brawler_shapes');
 
         this.anims.create(
@@ -49,6 +50,36 @@ export class Game extends Scene
             });
         const bgSprite = this.add.sprite(0, 0, 'level1_001').setOrigin(0, 0).play('level1');
         bgSprite.setDisplaySize(width, height);
+
+        // --- HEALTH BAR UI ---
+        const barWidth = 450;
+        const barHeight = 32;
+        const barMargin = 40;
+        const borderRadius = 12;
+        const borderThickness = 4;
+        const gap = 80;
+
+        // Player 1 (kiri atas)
+        const p1Border = this.add.graphics();
+        p1Border.lineStyle(borderThickness, 0xffffff, 1);
+        p1Border.fillStyle(0x222222, 1);
+        p1Border.strokeRoundedRect(barMargin, barMargin, barWidth, barHeight, borderRadius);
+        p1Border.fillRoundedRect(barMargin, barMargin, barWidth, barHeight, borderRadius);
+
+        const p1Bar = this.add.graphics();
+        p1Bar.fillStyle(0x2ecc40, 1); // hijau
+        p1Bar.fillRoundedRect(barMargin + borderThickness, barMargin + borderThickness, barWidth - borderThickness*2, barHeight - borderThickness*2, borderRadius-4);
+
+        // Player 2 (kanan atas)
+        const p2Border = this.add.graphics();
+        p2Border.lineStyle(borderThickness, 0xffffff, 1);
+        p2Border.fillStyle(0x222222, 1);
+        p2Border.strokeRoundedRect(width - barMargin - barWidth, barMargin, barWidth, barHeight, borderRadius);
+        p2Border.fillRoundedRect(width - barMargin - barWidth, barMargin, barWidth, barHeight, borderRadius);
+
+        const p2Bar = this.add.graphics();
+        p2Bar.fillStyle(0x2ecc40, 1); // hijau
+        p2Bar.fillRoundedRect(width - barMargin - barWidth + borderThickness, barMargin + borderThickness, barWidth - borderThickness*2, barHeight - borderThickness*2, borderRadius-4);
 
         // Get the input controller scene, which contains our player objects
         this.inputController = this.scene.get('InputController');
